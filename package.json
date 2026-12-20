@@ -1,0 +1,10 @@
+{
+  "name": "python-quest-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego interactivo multiusuario para aprender Python 3 con PyScript en el navegador y ranking compartido en SQLite + SSE (Node.js sin dependencias externas).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
