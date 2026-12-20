@@ -1,4 +1,6 @@
-# Python Quest Multiusuario (Node.js + SQLite + SSE + PyScript)
+# Python Quest v1.0
+
+Tres niveles, 20 preguntas cada nivel.
 
 Versión multiusuario en red local de **Python Quest** para aprender el lenguaje y la programación en **Python 3** jugando, con evaluación real de código Python en el navegador de cada jugador (**PyScript 2026.7.3** / Pyodide) y **ranking compartido en tiempo real** mediante **Node.js + `node:sqlite` + Server-Sent Events (SSE)**.
 
