@@ -1,0 +1,48 @@
+name: CI/CD Deploy via FTPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    name: Build, Test & Deploy FTPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Obtener código fuente
+        uses: actions/checkout@v6
+
+      # --- FASE CI (Ejemplo opcional si usas Node/Frontend) ---
+      # Si tu app es PHP/HTML estático sin compilación, omite estos pasos.
+      # - name: 2. Configurar Node.js
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '22'
+      # - name: 3. Instalar dependencias y compilar
+      #   run: |
+      #     npm ci
+      #     npm run build
+
+      # --- FASE CD (Despliegue seguro por FTPS) ---
+      - name: 4. Sincronizar archivos por FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps           # ftps (explícito, puerto 21) o ftps-legacy (implícito, puerto 990)
+          port: 21                 # Ajusta si tu hosting usa otro puerto
+          local-dir: ./            # O ./dist/ si compilas un frontend (debe terminar en /)
+          server-dir: ./           # Ruta relativa al home del usuario FTP (debe terminar en /)
+          security: strict         # Usa 'loose' solo si el cert TLS del hosting no coincide con el dominio
+          dry-run: true           # Ponlo en true en tu primera prueba para simular cambios
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.github/**
+            **/.env
+            **/uploads/**
+            **/dist/**
