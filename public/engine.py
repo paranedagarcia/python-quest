@@ -497,7 +497,7 @@ CHALLENGES = [
             "<code>&lt;class 'bool'&gt;</code>",
         ],
         "answer_index": 1,
-        "hint": "En Python 3, el operador <code>/</code> siempre realiza división verdadera (flotante), incluso si el resultado es exacto.",
+        "hint": "Recuerda que Python 3 separa el operador de división estándar del operador de división entera; analiza si el tipo resultante cambia cuando la división es exacta.",
         "explanation": "<code>10 / 2</code> evalúa a <code>5.0</code>, cuyo tipo es <code>float</code>. Para división entera se usa <code>//</code>.",
     },
     {
@@ -511,7 +511,7 @@ CHALLENGES = [
         "env_fn": _env_divmod,
         "solution": "(minutos // 60, minutos % 60)",
         "starter": "(minutos ___ 60, minutos ___ 60)",
-        "hint": "Usa <code>minutos // 60</code> para las horas completas y <code>minutos % 60</code> para los minutos sobrantes.",
+        "hint": "Piensa en cuántos minutos tiene una hora y cómo combinar el cociente entero con el residuo dentro de una tupla de dos posiciones.",
         "explanation": "<code>135 // 60</code> es <code>2</code> y <code>135 % 60</code> es <code>15</code>, formando la tupla <code>(2, 15)</code>.",
     },
     {
@@ -525,7 +525,7 @@ CHALLENGES = [
         "env_fn": _env_strip_title,
         "solution": "nombre.strip().title()",
         "starter": "nombre.___().___()",
-        "hint": "Encadena <code>.strip()</code> y <code>.title()</code> sobre <code>nombre</code>.",
+        "hint": "Revisa los métodos de cadena orientados a eliminar espacios en los extremos y a capitalizar la inicial de cada palabra; puedes encadenarlos en una misma expresión.",
         "explanation": "<code>strip()</code> elimina espacios en ambos extremos y <code>title()</code> capitaliza cada palabra.",
     },
     {
@@ -542,7 +542,7 @@ CHALLENGES = [
             "<code>'03.14'</code>",
         ],
         "answer_index": 2,
-        "hint": "El especificador <code>:.2f</code> formatea un número flotante redondeado a 2 decimales.",
+        "hint": "En un f-string, lo que sigue a los dos puntos define el formato de presentación: analiza cuántos dígitos decimales conserva y si aplica redondeo o truncado.",
         "explanation": "<code>f\"{3.14159:.2f}\"</code> produce exactamente <code>'3.14'</code>.",
     },
     {
@@ -556,7 +556,7 @@ CHALLENGES = [
         "env_fn": _env_reverse_str,
         "solution": "palabra[::-1]",
         "starter": "palabra[___]",
-        "hint": "El paso negativo <code>[::-1]</code> recorre la secuencia desde el final hasta el inicio.",
+        "hint": "Recuerda que la sintaxis de slicing admite un tercer parámetro de paso que controla la dirección del recorrido de una secuencia.",
         "explanation": "<code>palabra[::-1]</code> invierte cualquier secuencia en Python de forma concisa.",
     },
     {
@@ -570,7 +570,7 @@ CHALLENGES = [
         "env_fn": _env_split_count,
         "solution": "len(frase.split())",
         "starter": "len(frase.___())",
-        "hint": "<code>frase.split()</code> separa el texto por espacios y devuelve una lista; luego usa <code>len(...)</code>.",
+        "hint": "Divide el problema en dos pasos: primero separa la cadena en una colección de palabras y luego cuenta cuántos elementos obtuviste.",
         "explanation": "<code>len(frase.split())</code> cuenta las palabras separadas por espacios en blanco.",
     },
     {
@@ -584,7 +584,7 @@ CHALLENGES = [
         "env_fn": _env_join_list,
         "solution": '" - ".join(etiquetas)',
         "starter": '" - ".___(etiquetas)',
-        "hint": "El método <code>join</code> se llama sobre el separador: <code>\" - \".join(etiquetas)</code>.",
+        "hint": "En Python, la operación para unir una secuencia de cadenas es un método del texto separador, no de la lista.",
         "explanation": "<code>separador.join(iterable)</code> concatena cadenas insertando el separador entre ellas.",
     },
     {
@@ -601,7 +601,7 @@ CHALLENGES = [
             "<code>(True, True)</code>",
         ],
         "answer_index": 0,
-        "hint": "Las colecciones vacías son falsas, pero cualquier cadena no vacía (incluso <code>\"0\"</code>) es verdadera.",
+        "hint": "Piensa en la diferencia entre una colección vacía y una cadena que sí contiene caracteres, aunque su contenido parezca numérico.",
         "explanation": "<code>[]</code> está vacía (<code>False</code>), mientras que <code>\"0\"</code> tiene longitud 1 y es truthy (<code>True</code>).",
     },
     {
@@ -615,7 +615,7 @@ CHALLENGES = [
         "env_fn": _env_slice_neg,
         "solution": "colores[-3:]",
         "starter": "colores[___:]",
-        "hint": "<code>colores[-3:]</code> toma desde la tercera posición contando desde el final hasta el cierre.",
+        "hint": "Recuerda que los índices negativos permiten contar posiciones desde el final de la lista hacia atrás, y omitir el límite final toma hasta el último elemento.",
         "explanation": "Los índices negativos cuentan desde el final: <code>-3:</code> devuelve los últimos 3 elementos.",
     },
     {
@@ -629,7 +629,7 @@ CHALLENGES = [
         "env_fn": _env_notas,
         "solution": "sum(notas) / len(notas)",
         "starter": "sum(notas) / ___(notas)",
-        "hint": "Divide la suma total <code>sum(notas)</code> entre la cantidad de elementos <code>len(notas)</code>.",
+        "hint": "El promedio aritmético se obtiene dividiendo el acumulado total de los elementos entre la cantidad de elementos de la colección.",
         "explanation": "<code>sum(notas) / len(notas)</code> devuelve <code>8.0</code>.",
     },
     {
@@ -643,7 +643,7 @@ CHALLENGES = [
         "env_fn": _env_temps,
         "solution": "max(temperaturas) - min(temperaturas)",
         "starter": "max(temperaturas) - ___(temperaturas)",
-        "hint": "Usa <code>max(temperaturas) - min(temperaturas)</code>.",
+        "hint": "Python ofrece funciones integradas directas para obtener el extremo superior y el extremo inferior de una secuencia numérica; solo resta compararlos.",
         "explanation": "<code>max()</code> y <code>min()</code> encuentran los extremos en una sola pasada lineal.",
     },
     {
@@ -660,7 +660,7 @@ CHALLENGES = [
             "Las tuplas no pueden contener elementos repetidos.",
         ],
         "answer_index": 2,
-        "hint": "Piensa si puedes hacer <code>mi_tupla[0] = 99</code> después de crearla.",
+        "hint": "Piensa si es posible reemplazar, agregar o eliminar un elemento en una tupla una vez que ya fue creada.",
         "explanation": "Las listas son mutables y permiten agregar, quitar o reemplazar elementos; las tuplas son inmutables.",
     },
     {
@@ -674,7 +674,7 @@ CHALLENGES = [
         "env_fn": _env_precios,
         "solution": "sorted(precios, reverse=True)",
         "starter": "sorted(precios, reverse=___)",
-        "hint": "Pasa el argumento <code>reverse=True</code> a <code>sorted(...)</code>.",
+        "hint": "La función integrada para ordenar sin modificar la lista original acepta un argumento booleano opcional que invierte el sentido del orden.",
         "explanation": "<code>sorted(precios, reverse=True)</code> devuelve una nueva lista ordenada descendentemente sin mutar la original.",
     },
     {
@@ -688,7 +688,7 @@ CHALLENGES = [
         "env_fn": _env_numeros,
         "solution": "[n for n in numeros if n % 2 == 0]",
         "starter": "[n for n in numeros if ___]",
-        "hint": "Un número <code>n</code> es par cuando <code>n % 2 == 0</code>.",
+        "hint": "Recorre la colección quedándote solo con los elementos cuyo residuo al dividir por dos indique divisibilidad exacta; una comprensión con condición resulta muy limpia.",
         "explanation": "La comprensión <code>[n for n in numeros if n % 2 == 0]</code> filtra los pares de manera idiomática.",
     },
     {
@@ -702,7 +702,7 @@ CHALLENGES = [
         "env_fn": _env_votos,
         "solution": 'votos.count("A")',
         "starter": 'votos.___("A")',
-        "hint": "Las listas tienen el método <code>.count(valor)</code>.",
+        "hint": "Las listas disponen de un método integrado específico para averiguar cuántas veces aparece un elemento determinado sin escribir un bucle manual.",
         "explanation": "<code>votos.count(\"A\")</code> devuelve <code>3</code>.",
     },
     {
@@ -719,7 +719,7 @@ CHALLENGES = [
             "<code>[3, 6, 9]</code>",
         ],
         "answer_index": 0,
-        "hint": "Empieza en <code>2</code>, suma <code>3</code> en cada paso y se detiene estrictamente antes de <code>10</code>.",
+        "hint": "Recuerda el significado de los tres argumentos de <code>range</code> (inicio, límite exclusivo y salto) y traza manualmente cada valor antes de alcanzar el tope.",
         "explanation": "<code>range(2, 10, 3)</code> genera 2, 5 y 8 (el siguiente sería 11, fuera del límite exclusivo 10).",
     },
     {
@@ -732,7 +732,7 @@ CHALLENGES = [
         "prompt": "Calcula la suma de todos los múltiplos de 3 desde <code>3</code> hasta <code>30</code> (inclusive).",
         "solution": "sum(range(3, 31, 3))",
         "starter": "sum(range(3, ___, 3))",
-        "hint": "Recuerda que el límite superior de <code>range</code> es exclusivo, así que usa <code>31</code>.",
+        "hint": "Ten en cuenta que el límite superior en una secuencia generada con <code>range</code> es exclusivo, por lo que deberás ajustarlo si quieres incluir el último valor.",
         "explanation": "<code>sum(range(3, 31, 3))</code> suma 3 + 6 + ... + 30 = <code>165</code>.",
     },
     {
@@ -746,7 +746,7 @@ CHALLENGES = [
         "env_fn": _env_stock,
         "solution": 'stock.get("teclado", 0)',
         "starter": 'stock.___("teclado", 0)',
-        "hint": "Usa el método <code>dict.get(clave, valor_por_defecto)</code>.",
+        "hint": "Los diccionarios ofrecen un método de lectura segura que evita lanzar <code>KeyError</code> y acepta un valor de respaldo cuando la clave no está presente.",
         "explanation": "<code>stock.get(\"teclado\", 0)</code> evita un <code>KeyError</code> y devuelve <code>0</code>.",
     },
     {
@@ -763,7 +763,7 @@ CHALLENGES = [
             "<code>3</code>",
         ],
         "answer_index": 3,
-        "hint": "Los conjuntos (<code>set</code>) eliminan automáticamente los elementos duplicados.",
+        "hint": "Recuerda la propiedad fundamental de los conjuntos en matemáticas y en Python respecto a los elementos repetidos.",
         "explanation": "El conjunto resultante es <code>{1, 2, 3}</code>, cuya longitud es <code>3</code>.",
     },
     {
@@ -784,7 +784,7 @@ CHALLENGES = [
         ),
         "starter": "def clasificar_edad(edad):\n    if edad < 18:\n        return 'menor'\n    # Completa el resto\n",
         "test_fn": _test_clasificar_edad,
-        "hint": "Usa <code>if edad &lt; 18:</code>, <code>elif edad &lt; 65:</code> y <code>else:</code>.",
+        "hint": "Evalúa las franjas de edad en orden creciente encadenando ramas condicionales para que cada intervalo capture solo su rango correspondiente.",
         "explanation": "Los bloques <code>if / elif / else</code> evalúan condiciones excluyentes en orden descendente de prioridad.",
     },
 
@@ -803,7 +803,7 @@ CHALLENGES = [
             "<code>[[1], 2]</code>",
         ],
         "answer_index": 1,
-        "hint": "En Python, los argumentos por defecto se evalúan una sola vez al definir la función, no en cada llamada.",
+        "hint": "Analiza en qué momento evalúa Python los valores por defecto de los parámetros: al definir la función o cada vez que se invoca.",
         "explanation": "La lista por defecto se comparte entre llamadas. Para evitar este antipatrón se usa <code>lista=None</code>.",
     },
     {
@@ -817,7 +817,7 @@ CHALLENGES = [
         "env_fn": _env_palabras_upper,
         "solution": "[p.upper() for p in palabras if len(p) >= 4]",
         "starter": "[p.___() for p in palabras if len(p) >= ___]",
-        "hint": "Combina transformación y filtro: <code>[p.upper() for p in palabras if len(p) &gt;= 4]</code>.",
+        "hint": "Una comprensión de lista puede combinar en una sola pasada un filtro por longitud y una transformación de texto a mayúsculas.",
         "explanation": "Las comprensiones permiten transformar y filtrar una colección en una sola expresión legible.",
     },
     {
@@ -831,7 +831,7 @@ CHALLENGES = [
         "env_fn": _env_zip_dict,
         "solution": "{k: v * 2 for k, v in zip(claves, valores)}",
         "starter": "{k: ___ for k, v in zip(claves, valores)}",
-        "hint": "Usa <code>zip(claves, valores)</code> dentro de una comprensión de diccionario <code>{k: v * 2 ...}</code>.",
+        "hint": "Piensa en emparejar ambas listas posición por posición con una función integrada de iteración y construir el diccionario aplicando la operación sobre cada valor.",
         "explanation": "<code>zip()</code> empareja elementos por posición y la comprensión construye el diccionario resultante.",
     },
     {
@@ -845,7 +845,7 @@ CHALLENGES = [
         "env_fn": _env_tareas,
         "solution": '[f"{i}. {t}" for i, t in enumerate(tareas, start=1)]',
         "starter": '[f"{i}. {t}" for i, t in enumerate(tareas, ___)]',
-        "hint": "Pasa <code>start=1</code> a <code>enumerate(tareas, start=1)</code>.",
+        "hint": "Recuerda que la función integrada para iterar con índice acepta un parámetro opcional para elegir desde qué número comenzar a contar.",
         "explanation": "<code>enumerate(..., start=1)</code> entrega pares <code>(indice, elemento)</code> empezando en 1.",
     },
     {
@@ -862,7 +862,7 @@ CHALLENGES = [
             "<code>{4}</code>",
         ],
         "answer_index": 2,
-        "hint": "<code>a - b</code> conserva los elementos que están en <code>a</code> pero no en <code>b</code>.",
+        "hint": "Relaciona el operador de resta entre conjuntos con la operación matemática de diferencia: qué elementos permanecen del primer conjunto al descartar los compartidos.",
         "explanation": "La diferencia de conjuntos <code>a - b</code> deja únicamente <code>{1}</code>.",
     },
     {
@@ -876,7 +876,7 @@ CHALLENGES = [
         "env_fn": _env_grupos,
         "solution": "sorted(set(grupo_a) & set(grupo_b))",
         "starter": "sorted(set(grupo_a) ___ set(grupo_b))",
-        "hint": "Convierte ambos grupos a <code>set</code>, interseca con <code>&amp;</code> y ordena con <code>sorted(...)</code>.",
+        "hint": "Convierte las listas en conjuntos para encontrar elementos en común de forma directa y luego aplica ordenamiento para obtener una lista ordenada.",
         "explanation": "<code>sorted(set(grupo_a) &amp; set(grupo_b))</code> devuelve <code>['Eva', 'Luis']</code>.",
     },
     {
@@ -890,7 +890,7 @@ CHALLENGES = [
         "env_fn": _env_alumnos,
         "solution": "[a['nombre'] for a in sorted(alumnos, key=lambda x: x['nota'], reverse=True)]",
         "starter": "[a['nombre'] for a in sorted(alumnos, key=lambda x: ___, reverse=True)]",
-        "hint": "Ordena <code>alumnos</code> con <code>key=lambda x: x['nota'], reverse=True</code> y extrae <code>a['nombre']</code>.",
+        "hint": "Piensa en dos pasos: primero ordena la colección usando una función clave personalizada en sentido descendente y después proyecta solo el campo solicitado.",
         "explanation": "El parámetro <code>key</code> de <code>sorted()</code> permite ordenar registros complejos por cualquier campo.",
     },
     {
@@ -904,7 +904,7 @@ CHALLENGES = [
         "env_fn": _env_matriz,
         "solution": "[x for fila in matriz for x in fila]",
         "starter": "[x for fila in matriz ___]",
-        "hint": "Usa una comprensión con doble bucle: <code>[x for fila in matriz for x in fila]</code>.",
+        "hint": "Necesitas recorrer primero cada sublista y luego cada elemento interno; una comprensión anidada o una acumulación secuencial permite aplanar la estructura.",
         "explanation": "El orden de los <code>for</code> en una comprensión anidada sigue el mismo orden que los bucles tradicionales.",
     },
     {
@@ -921,7 +921,7 @@ CHALLENGES = [
             "Lanza <code>ValueError</code>",
         ],
         "answer_index": 1,
-        "hint": "El operador <code>*</code> en desempaquetado siempre captura los elementos restantes como una <code>list</code>.",
+        "hint": "Analiza cómo agrupa el operador asterisco los elementos intermedios sobrantes al desempaquetar una secuencia y qué tipo de colección produce.",
         "explanation": "<code>primero</code> recibe <code>10</code>, <code>ultimo</code> recibe <code>50</code> y <code>medio</code> recibe <code>[20, 30, 40]</code>.",
     },
     {
@@ -935,7 +935,7 @@ CHALLENGES = [
         "env_fn": _env_merge_dicts,
         "solution": "defaults | usuario",
         "starter": "defaults ___ usuario",
-        "hint": "Desde Python 3.9 puedes fusionar diccionarios con el operador <code>|</code> (o <code>{**defaults, **usuario}</code>).",
+        "hint": "Python 3.9 introdujo un operador binario para combinar diccionarios en uno nuevo; ten presente cuál de los dos operandos tiene prioridad cuando hay claves repetidas.",
         "explanation": "<code>defaults | usuario</code> crea un diccionario nuevo priorizando las claves de la derecha.",
     },
     {
@@ -949,7 +949,7 @@ CHALLENGES = [
         "env_fn": _env_letras_banana,
         "solution": "dict(collections.Counter(letras))",
         "starter": "{c: letras.count(c) for c in set(letras)}",
-        "hint": "Puedes usar <code>collections.Counter(letras)</code> o una comprensión de diccionario.",
+        "hint": "Explora el módulo <code>collections</code> de la biblioteca estándar para contar frecuencias automáticamente, o acumula apariciones en un diccionario recorriendo cada carácter.",
         "explanation": "<code>Counter</code> (subclase de <code>dict</code>) o una comprensión calculan frecuencias de forma directa.",
     },
     {
@@ -968,7 +968,7 @@ CHALLENGES = [
         ),
         "starter": "def promedio_args(*nums):\n    # Si no hay números devuelve 0.0\n",
         "test_fn": _test_promedio_args,
-        "hint": "Verifica <code>if not nums: return 0.0</code> y luego retorna <code>sum(nums) / len(nums)</code>.",
+        "hint": "Maneja primero el caso borde cuando no se reciben argumentos para evitar una división por cero; luego calcula el promedio sobre la tupla de valores recibidos.",
         "explanation": "<code>*nums</code> empaqueta los argumentos posicionales en una tupla.",
     },
     {
@@ -985,7 +985,7 @@ CHALLENGES = [
             "<code>(True, False)</code>",
         ],
         "answer_index": 0,
-        "hint": "El número <code>0</code> es falso en contexto booleano.",
+        "hint": "Evalúa la veracidad (<em>truthiness</em>) de cada número de la lista y contrasta qué exige un cuantificador universal frente a uno existencial.",
         "explanation": "<code>all(vals)</code> es <code>False</code> por el <code>0</code>, y <code>any(vals)</code> es <code>True</code> porque hay elementos no nulos.",
     },
     {
@@ -1003,7 +1003,7 @@ CHALLENGES = [
         ),
         "starter": "def es_palindromo(texto):\n    limpio = texto.replace(' ', '').lower()\n    return ___\n",
         "test_fn": _test_es_palindromo,
-        "hint": "Normaliza con <code>.replace(' ', '').lower()</code> y compara contra su reverso <code>[::-1]</code>.",
+        "hint": "Antes de comparar el texto con su versión invertida, normaliza el formato eliminando espacios y unificando mayúsculas y minúsculas.",
         "explanation": "Limpiar espacios y unificar mayúsculas permite validar palíndromos de frases completas.",
     },
     {
@@ -1023,7 +1023,7 @@ CHALLENGES = [
         ),
         "starter": "def division_segura(a, b):\n    try:\n        return ___\n    except ZeroDivisionError:\n        return None\n",
         "test_fn": _test_division_segura,
-        "hint": "Envuelve <code>return a / b</code> en un bloque <code>try ... except ZeroDivisionError:</code>.",
+        "hint": "Usa un bloque de manejo de excepciones alrededor de la operación aritmética para capturar específicamente el error de división por cero y devolver el valor alternativo.",
         "explanation": "Capturar excepciones específicas evita ocultar errores inesperados.",
     },
     {
@@ -1037,7 +1037,7 @@ CHALLENGES = [
         "env_fn": _env_codigos,
         "solution": "{v: k for k, v in codigos.items()}",
         "starter": "{___: ___ for k, v in codigos.items()}",
-        "hint": "Itera <code>codigos.items()</code> y construye <code>{v: k ...}</code>.",
+        "hint": "Itera sobre los pares clave-valor del diccionario original e intercambia sus roles al construir el nuevo diccionario.",
         "explanation": "<code>{v: k for k, v in codigos.items()}</code> invierte pares clave-valor en una línea.",
     },
     {
@@ -1054,7 +1054,7 @@ CHALLENGES = [
             "Lanza <code>RuntimeError</code>",
         ],
         "answer_index": 1,
-        "hint": "<code>list.copy()</code> realiza una copia superficial (shallow): copia la lista externa, pero las sublistas internas siguen compartidas.",
+        "hint": "Piensa en la diferencia entre copiar solo la referencia externa de una lista y duplicar también las listas anidadas que viven dentro de ella.",
         "explanation": "Ambas listas apuntan a la misma sublista interna; para clonar niveles anidados se necesita <code>copy.deepcopy()</code>.",
     },
     {
@@ -1078,7 +1078,7 @@ CHALLENGES = [
             "    grupos.setdefault(___, []).append(p)\n"
             "resultado = grupos\n"
         ),
-        "hint": "Usa <code>grupos.setdefault(p[0], []).append(p)</code> y asigna a <code>resultado</code>.",
+        "hint": "Recorre cada palabra usando su primer carácter como clave y asegúrate de inicializar una lista vacía la primera vez que aparezca esa clave antes de agregar el elemento.",
         "explanation": "<code>setdefault()</code> inicializa la lista solo la primera vez que aparece cada inicial.",
     },
     {
@@ -1095,7 +1095,7 @@ CHALLENGES = [
             "<code>enclosing</code>",
         ],
         "answer_index": 2,
-        "hint": "<code>global</code> apunta al módulo; para funciones envolventes existe otra palabra clave introducida en Python 3.",
+        "hint": "Recuerda que <code>global</code> apunta al ámbito de módulo, mientras que Python 3 incorporó una palabra clave distinta para modificar variables de un ámbito de función envolvente.",
         "explanation": "<code>nonlocal</code> vincula un nombre al ámbito de la función envolvente más cercana.",
     },
     {
@@ -1109,7 +1109,7 @@ CHALLENGES = [
         "env_fn": _env_regex,
         "solution": '[int(x) for x in re.findall(r"\\d+", texto)]',
         "starter": '[int(x) for x in re.findall(r"___", texto)]',
-        "hint": "<code>re.findall(r\"\\d+\", texto)</code> devuelve las secuencias de dígitos como cadenas; luego convierte cada una con <code>int(x)</code>.",
+        "hint": "Busca en el módulo <code>re</code> una función que encuentre todas las coincidencias de secuencias de dígitos y recuerda convertir los textos obtenidos al tipo numérico pedido.",
         "explanation": "<code>re.findall</code> encuentra todas las coincidencias sin solapamiento del patrón <code>\\d+</code>.",
     },
 
@@ -1128,7 +1128,7 @@ CHALLENGES = [
             "Puede recorrerse infinitas veces sin agotarse.",
         ],
         "answer_index": 0,
-        "hint": "Un generador produce un valor a la vez bajo demanda.",
+        "hint": "Compara cuánta memoria se reserva al materializar toda una secuencia de golpe frente a producir cada elemento solo cuando se solicita.",
         "explanation": "Las expresiones generadoras mantienen estado mínimo y calculan cada elemento solo cuando se solicita.",
     },
     {
@@ -1146,7 +1146,7 @@ CHALLENGES = [
         ),
         "starter": "def pares_hasta(n):\n    for i in range(0, n + 1, 2):\n        ___\n",
         "test_fn": _test_pares_hasta,
-        "hint": "Usa <code>yield i</code> dentro de un bucle <code>for i in range(0, n + 1, 2):</code>.",
+        "hint": "En lugar de devolver una lista completa con <code>return</code>, usa la palabra clave propia de los generadores dentro de un recorrido con paso de dos en dos, cuidando incluir el límite superior.",
         "explanation": "La presencia de <code>yield</code> transforma la función en una fábrica de generadores.",
     },
     {
@@ -1165,7 +1165,7 @@ CHALLENGES = [
         ),
         "starter": "def crear_multiplicador(factor):\n    # Retorna una función interna o lambda\n",
         "test_fn": _test_crear_multiplicador,
-        "hint": "Puedes devolver <code>lambda x: x * factor</code> o una función interna <code>def multiplicar(x): ...</code>.",
+        "hint": "Una función puede definir y devolver otra función interna que recuerde las variables del ámbito exterior donde fue creada.",
         "explanation": "El closure recuerda el valor de <code>factor</code> incluso después de que <code>crear_multiplicador</code> haya retornado.",
     },
     {
@@ -1190,7 +1190,7 @@ CHALLENGES = [
             "    return wrapper\n"
         ),
         "test_fn": _test_duplicar_resultado,
-        "hint": "Dentro de <code>wrapper(*args, **kwargs)</code> retorna <code>fn(*args, **kwargs) * 2</code>.",
+        "hint": "Un decorador recibe una función y retorna una función envolvente que reenvía los argumentos posicionales y nombrados a la original para transformar su resultado.",
         "explanation": "Los decoradores reciben una función y retornan un wrapper que extiende su comportamiento.",
     },
     {
@@ -1207,7 +1207,7 @@ CHALLENGES = [
             "Para evitar que <code>fn</code> reciba argumentos por palabra clave.",
         ],
         "answer_index": 1,
-        "hint": "Sin <code>wraps</code>, la función decorada pasa a llamarse <code>'wrapper'</code> y pierde su docstring.",
+        "hint": "Piensa qué ocurre con el nombre y la documentación de una función cuando queda reemplazada por un <code>wrapper</code> interno si no se copian sus atributos.",
         "explanation": "<code>@functools.wraps(fn)</code> copia los atributos de introspección de la función original al envoltorio.",
     },
     {
@@ -1239,7 +1239,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_cuenta_bancaria,
-        "hint": "En <code>retirar</code> comprueba <code>if monto &gt; self.saldo: raise ValueError(...)</code> antes de restar.",
+        "hint": "Antes de descontar el monto en el retiro, valida que haya fondos suficientes y lanza la excepción pedida si no se cumple la condición.",
         "explanation": "Las clases agrupan estado (<code>self.saldo</code>) y reglas de negocio invariantes en métodos.",
     },
     {
@@ -1272,7 +1272,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_rectangulo,
-        "hint": "Decorar métodos sin argumentos extra con <code>@property</code> permite leerlos como atributos (<code>r.area</code>).",
+        "hint": "El decorador de propiedades permite definir métodos que se calculan dinámicamente al leerse como si fueran atributos simples, sin paréntesis.",
         "explanation": "<code>@property</code> expone atributos calculados dinámicamente sin romper la interfaz de acceso.",
     },
     {
@@ -1304,7 +1304,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_vector2d,
-        "hint": "<code>__add__</code> retorna <code>Vector2D(self.x + other.x, self.y + other.y)</code> y <code>__eq__</code> compara <code>x</code> e <code>y</code>.",
+        "hint": "Los métodos especiales aritméticos deben construir y retornar una nueva instancia con los componentes combinados, mientras que la igualdad compara ambos atributos entre objetos compatibles.",
         "explanation": "Los métodos especiales (<em>dunder</em>) integran objetos propios con operadores nativos como <code>+</code> y <code>==</code>.",
     },
     {
@@ -1321,7 +1321,7 @@ CHALLENGES = [
             "Solo busca en la primera clase padre e ignora las demás.",
         ],
         "answer_index": 1,
-        "hint": "Es el mismo algoritmo de linealización introducido desde las clases de nuevo estilo.",
+        "hint": "Piensa en el nombre del algoritmo de linealización introducido en Python para resolver jerarquías de herencia múltiple preservando el orden local y la monotonicidad.",
         "explanation": "Python 3 utiliza linealización C3 para garantizar monotonicidad y orden consistente en jerarquías diamante.",
     },
     {
@@ -1350,7 +1350,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_gerente,
-        "hint": "Invoca <code>super().__init__(nombre, salario)</code> y retorna <code>self.salario + self.bono</code> en <code>salario_total</code>.",
+        "hint": "Reutiliza la inicialización de la clase padre mediante <code>super()</code> antes de asignar el atributo propio de la subclase, y suma ambos componentes al calcular el total.",
         "explanation": "<code>super()</code> delega la inicialización a la clase base siguiendo el MRO.",
     },
     {
@@ -1381,7 +1381,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_producto_dataclass,
-        "hint": "Usa <code>@dataclass(frozen=True)</code> y define los tres campos tipados en el orden pedido.",
+        "hint": "Revisa las opciones del decorador de dataclasses para impedir mutaciones tras la creación y recuerda que los campos con valor por defecto van después de los obligatorios.",
         "explanation": "<code>@dataclass(frozen=True)</code> genera <code>__init__</code>, <code>__repr__</code>, <code>__eq__</code> y bloquea mutaciones.",
     },
     {
@@ -1398,7 +1398,7 @@ CHALLENGES = [
             "<code>__init__</code> y <code>__del__</code>",
         ],
         "answer_index": 2,
-        "hint": "Uno se ejecuta al entrar al bloque <code>with</code> y el otro garantiza limpieza al salir, haya o no excepción.",
+        "hint": "Un gestor de contexto define un par de métodos especiales: uno para preparar el recurso al ingresar al bloque y otro para limpiar al salir.",
         "explanation": "El protocolo de gestor de contexto se compone de <code>__enter__</code> y <code>__exit__</code>.",
     },
     {
@@ -1430,7 +1430,7 @@ CHALLENGES = [
             "        ...\n"
         ),
         "test_fn": _test_gestor_seguro,
-        "hint": "Cuando <code>__exit__</code> devuelve un valor truthy (<code>True</code>), Python suprime la excepción ocurrida dentro del <code>with</code>.",
+        "hint": "Registra cada etapa en la lista interna al entrar y al salir del contexto, y recuerda qué valor booleano debe retornar el método de salida para suprimir una excepción.",
         "explanation": "<code>__exit__</code> siempre se ejecuta y controla selectivamente qué excepciones se suprimen.",
     },
     {
@@ -1456,7 +1456,7 @@ CHALLENGES = [
             "    ...\n"
         ),
         "test_fn": _test_fibonacci,
-        "hint": "Decora la función recursiva con <code>@lru_cache(maxsize=None)</code> para evitar recalcular subproblemas.",
+        "hint": "Para evitar recalcular repetidamente los mismos subproblemas en recursión, combina los casos base con memoización (caché) o implementa un enfoque iterativo acumulando los dos valores previos.",
         "explanation": "La memoización reduce la complejidad exponencial O(2^n) a tiempo lineal O(n).",
     },
     {
@@ -1470,7 +1470,7 @@ CHALLENGES = [
         "env_fn": _env_reduce,
         "solution": "functools.reduce(lambda a, b: a * b, factores)",
         "starter": "functools.reduce(lambda a, b: ___, factores)",
-        "hint": "<code>functools.reduce(lambda a, b: a * b, factores)</code> multiplica secuencialmente cada elemento.",
+        "hint": "Piensa en cómo aplicar una operación binaria de multiplicación de forma acumulativa sobre toda la secuencia, pasando una función de dos argumentos al reductor.",
         "explanation": "<code>reduce</code> aplica una función binaria de forma acumulativa de izquierda a derecha.",
     },
     {
@@ -1487,7 +1487,7 @@ CHALLENGES = [
             "<code>StopIteration</code>",
         ],
         "answer_index": 3,
-        "hint": "El bucle <code>for</code> captura esta excepción automáticamente para detener la iteración.",
+        "hint": "El bucle <code>for</code> se detiene automáticamente al capturar una excepción específica que los iteradores lanzan cuando se agotan sus elementos.",
         "explanation": "Todo iterador señala su finalización lanzando <code>StopIteration</code>.",
     },
     {
@@ -1501,7 +1501,7 @@ CHALLENGES = [
         "env_fn": _env_combinations,
         "solution": "list(itertools.combinations(letras, 2))",
         "starter": "list(itertools.combinations(letras, ___))",
-        "hint": "Convierte el iterador de <code>itertools.combinations(letras, 2)</code> en <code>list(...)</code>.",
+        "hint": "El módulo <code>itertools</code> ofrece generadores combinatorios perezosos; recuerda convertir el iterador resultante al tipo de colección solicitado.",
         "explanation": "<code>itertools.combinations</code> produce tuplas únicas en orden lexicográfico sin repetir elementos.",
     },
     {
@@ -1518,7 +1518,7 @@ CHALLENGES = [
         ),
         "starter": "def dividir_en_bloques(lista, tamano):\n    return [lista[i:i + tamano] for i in range(0, ___, ___)]\n",
         "test_fn": _test_dividir_bloques,
-        "hint": "Recorre índices con paso <code>tamano</code>: <code>range(0, len(lista), tamano)</code> y toma slices <code>lista[i:i + tamano]</code>.",
+        "hint": "Avanza los índices dando saltos iguales al tamaño del bloque y extrae en cada iteración una porción (slice) de esa longitud.",
         "explanation": "El slicing de listas maneja automáticamente el último bloque cuando su longitud es menor que <code>tamano</code>.",
     },
     {
@@ -1535,7 +1535,7 @@ CHALLENGES = [
             "O(n²) en dict y O(n) en set.",
         ],
         "answer_index": 1,
-        "hint": "Los diccionarios y conjuntos en Python utilizan tablas hash.",
+        "hint": "Compara cómo busca un elemento una estructura basada en tabla hash frente a una secuencia que requiere recorrido lineal.",
         "explanation": "La búsqueda por hash es O(1) en promedio, mientras que en una lista requiere recorrido lineal O(n).",
     },
     {
@@ -1566,7 +1566,7 @@ CHALLENGES = [
             "    # Recorre cada carácter de cadena\n"
         ),
         "test_fn": _test_parentesis_balanceados,
-        "hint": "Apila cada apertura con <code>pila.append(ch)</code> y al encontrar un cierre verifica que <code>pila.pop()</code> coincida con su pareja.",
+        "hint": "Usa una estructura LIFO (pila): guarda cada símbolo de apertura y, al encontrar uno de cierre, comprueba que corresponda con el último abierto y que la pila quede vacía al final.",
         "explanation": "Una pila LIFO (<code>list.append</code> / <code>list.pop</code>) resuelve validación de anidamiento en O(n).",
     },
 ]
