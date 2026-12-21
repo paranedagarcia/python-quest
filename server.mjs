@@ -12,10 +12,10 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3001);
 const HOST = process.env.HOST || "0.0.0.0";
 const parsedGradeMax = Number(process.env.GRADE_MAX_SCORE);
-const GRADE_MAX_SCORE = Number.isFinite(parsedGradeMax) && parsedGradeMax > 0 ? parsedGradeMax : 3000;
+const GRADE_MAX_SCORE = Number.isFinite(parsedGradeMax) && parsedGradeMax > 0 ? parsedGradeMax : 2000;
 const parsedExigencia = Number(process.env.GRADE_EXIGENCIA);
 const GRADE_EXIGENCIA =
-  Number.isFinite(parsedExigencia) && parsedExigencia > 0 && parsedExigencia < 1 ? parsedExigencia : 0.65;
+  Number.isFinite(parsedExigencia) && parsedExigencia > 0 && parsedExigencia < 1 ? parsedExigencia : 0.60;
 
 const DEFAULT_GAME_DURATION_MINUTES = 60;
 const parsedDurationMinutes = Number(process.env.GAME_DURATION_MINUTES);
